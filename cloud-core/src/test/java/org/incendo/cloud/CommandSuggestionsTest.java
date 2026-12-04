@@ -447,7 +447,7 @@ class CommandSuggestionsTest {
         );
         final String input5 = "numberswithmin ";
         final List<? extends Suggestion> suggestions5 = this.manager.suggestionFactory().suggestImmediately(new TestCommandSender(), input5).list();
-        Assertions.assertEquals(suggestionList("5", "6", "7", "8", "9"), suggestions5);
+        Assertions.assertEquals(suggestionList("1", "2", "3", "4", "5", "6", "7", "8", "9"), suggestions5);
 
         final String input6 = "numbers 1 ";
         final List<? extends Suggestion> suggestions6 = this.manager.suggestionFactory().suggestImmediately(new TestCommandSender(), input6).list();
