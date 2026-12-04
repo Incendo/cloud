@@ -156,16 +156,42 @@ public final class IntegerParser<C> extends NumberParser<C, Integer, IntRange> i
                 if (token.startsWith("-")) {
                     number = -number; /* Preserve sign */
                 }
-                if (number < min || number > max) {
-                    continue;
+                final boolean withinRange = number >= min && number <= max;
+                if (withinRange || canBeExtendedIntoRange(number, min, max)) {
+                    suggestions.add(String.valueOf(number));
                 }
-                suggestions.add(String.valueOf(number));
             }
 
             return suggestions;
         } catch (final Exception ignored) {
             return Collections.emptyList();
         }
+    }
+
+    private static boolean canBeExtendedIntoRange(final long number, final long min, final long max) {
+        if (number == 0) {
+            return false;
+        }
+        final long overflowLimit = Long.MAX_VALUE / NUMBER_SHIFT_MULTIPLIER - 1;
+        long lowest = number;
+        long highest = number;
+        while (lowest >= -overflowLimit && highest <= overflowLimit) {
+            if (number > 0) {
+                lowest = lowest * NUMBER_SHIFT_MULTIPLIER;
+                highest = highest * NUMBER_SHIFT_MULTIPLIER + NUMBER_SHIFT_MULTIPLIER - 1;
+            } else {
+                lowest = lowest * NUMBER_SHIFT_MULTIPLIER - NUMBER_SHIFT_MULTIPLIER + 1;
+                highest = highest * NUMBER_SHIFT_MULTIPLIER;
+            }
+            if (lowest <= max && highest >= min) {
+                return true;
+            }
+            final boolean movedPastRange = number > 0 ? lowest > max : highest < min;
+            if (movedPastRange) {
+                return false;
+            }
+        }
+        return false;
     }
 
     @Override

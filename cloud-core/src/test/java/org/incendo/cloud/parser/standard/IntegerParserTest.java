@@ -178,4 +178,63 @@ class IntegerParserTest {
         // Assert
         assertThat(suggestions).containsExactlyElementsIn(expectedSuggestions);
     }
+
+    @Test
+    void Suggestions_EmptyInputBelowMinimum_SuggestsLeadingDigits() {
+        final IntegerParser<TestCommandSender> parser = new IntegerParser<>(100, IntegerParser.DEFAULT_MAXIMUM);
+
+        final List<Suggestion> expectedSuggestions = new ArrayList<>();
+        for (int i = 1; i <= 9; i++) {
+            expectedSuggestions.add(Suggestion.suggestion(Integer.toString(i)));
+        }
+
+        final Iterable<Suggestion> suggestions = parser.suggestions(
+                this.context,
+                CommandInput.empty()
+        );
+
+        assertThat(suggestions).containsExactlyElementsIn(expectedSuggestions);
+    }
+
+    @Test
+    void Suggestions_PartialInputBelowMinimum_SuggestsNextDigits() {
+        final IntegerParser<TestCommandSender> parser = new IntegerParser<>(100, IntegerParser.DEFAULT_MAXIMUM);
+
+        final List<Suggestion> expectedSuggestions = new ArrayList<>();
+        expectedSuggestions.add(Suggestion.suggestion("1"));
+        for (int i = 10; i <= 19; i++) {
+            expectedSuggestions.add(Suggestion.suggestion(Integer.toString(i)));
+        }
+
+        final Iterable<Suggestion> suggestions = parser.suggestions(
+                this.context,
+                CommandInput.of("1")
+        );
+
+        assertThat(suggestions).containsExactlyElementsIn(expectedSuggestions);
+    }
+
+    @Test
+    void Suggestions_InputThatCannotReachRange_NoSuggestions() {
+        final IntegerParser<TestCommandSender> parser = new IntegerParser<>(100, 150);
+
+        final Iterable<Suggestion> suggestions = parser.suggestions(
+                this.context,
+                CommandInput.of("2")
+        );
+
+        assertThat(suggestions).isEmpty();
+    }
+
+    @Test
+    void Suggestions_NegativeSignWithPositiveMinimum_NoSuggestions() {
+        final IntegerParser<TestCommandSender> parser = new IntegerParser<>(100, IntegerParser.DEFAULT_MAXIMUM);
+
+        final Iterable<Suggestion> suggestions = parser.suggestions(
+                this.context,
+                CommandInput.of("-")
+        );
+
+        assertThat(suggestions).isEmpty();
+    }
 }
