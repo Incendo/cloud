@@ -107,6 +107,8 @@ public final class StandardCaptionKeys {
      */
     public static final Caption ARGUMENT_PARSE_FAILURE_EITHER = of("argument.parse.failure.either");
 
+    public static final Caption ARGUMENT_FLAGS_DESCRIPTION = of("argument.flags.description");
+
     public static final Caption EXCEPTION_UNEXPECTED = of("exception.unexpected");
     /**
      * Variables: {@code <cause>}
