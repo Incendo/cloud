@@ -35,6 +35,8 @@ import java.util.Optional;
 import org.apiguardian.api.API;
 import org.checkerframework.checker.nullness.qual.NonNull;
 import org.checkerframework.checker.nullness.qual.Nullable;
+import org.incendo.cloud.caption.StandardCaptionKeys;
+import org.incendo.cloud.caption.StandardCaptionsProvider;
 import org.incendo.cloud.component.CommandComponent;
 import org.incendo.cloud.component.DefaultValue;
 import org.incendo.cloud.description.CommandDescription;
@@ -2107,7 +2109,10 @@ public class Command<C> {
                                 .name("flags")
                                 .parser(flagParser)
                                 .valueType(Object.class)
-                                .description(Description.of("Command flags"))
+                                .description(Description.of(
+                                        StandardCaptionKeys.ARGUMENT_FLAGS_DESCRIPTION,
+                                        StandardCaptionsProvider.ARGUMENT_FLAGS_DESCRIPTION
+                                ))
                                 .build();
                 commandComponents.add(flagComponent);
             }

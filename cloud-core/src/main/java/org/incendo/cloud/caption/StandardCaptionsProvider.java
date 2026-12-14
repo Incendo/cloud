@@ -63,6 +63,11 @@ public final class StandardCaptionsProvider<C> extends DelegatingCaptionProvider
      */
     public static final String ARGUMENT_PARSE_FAILURE_REGEX = "'<input>' does not match '<pattern>'";
     /**
+     * Default caption for {@link StandardCaptionKeys#ARGUMENT_FLAGS_DESCRIPTION}
+     */
+    public static final String ARGUMENT_FLAGS_DESCRIPTION = "Command flags";
+
+    /**
      * Default caption for {@link StandardCaptionKeys#ARGUMENT_PARSE_FAILURE_FLAG_UNKNOWN_FLAG}
      */
     public static final String ARGUMENT_PARSE_FAILURE_FLAG_UNKNOWN_FLAG = "Unknown flag '<flag>'";
@@ -162,6 +167,9 @@ public final class StandardCaptionsProvider<C> extends DelegatingCaptionProvider
             ).putCaption(
                     StandardCaptionKeys.ARGUMENT_PARSE_FAILURE_DURATION,
                     ARGUMENT_PARSE_FAILURE_DURATION
+            ).putCaption(
+                    StandardCaptionKeys.ARGUMENT_FLAGS_DESCRIPTION,
+                    ARGUMENT_FLAGS_DESCRIPTION
             ).putCaption(
                     StandardCaptionKeys.ARGUMENT_PARSE_FAILURE_FLAG_UNKNOWN_FLAG,
                     ARGUMENT_PARSE_FAILURE_FLAG_UNKNOWN_FLAG
