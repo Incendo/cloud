@@ -23,6 +23,7 @@
 //
 package org.incendo.cloud.kotlin
 
+import org.incendo.cloud.Command
 import org.incendo.cloud.CommandManager
 import org.incendo.cloud.description.CommandDescription
 import org.incendo.cloud.execution.ExecutionCoordinator
@@ -34,11 +35,20 @@ import org.incendo.cloud.kotlin.extension.buildAndRegister
 import org.incendo.cloud.kotlin.extension.cloudKey
 import org.incendo.cloud.kotlin.extension.command
 import org.incendo.cloud.kotlin.extension.commandBuilder
+import org.incendo.cloud.kotlin.extension.senderType
 import org.incendo.cloud.parser.standard.StringParser.stringParser
 import org.junit.jupiter.api.Assertions
 import org.junit.jupiter.api.Test
 
 class CommandBuildingDSLTest {
+
+    @Test
+    fun senderTypeNarrowsTheJavaBuilder() {
+        val manager = TestCommandManager()
+        val builder: Command.Builder<SpecificCommandSender> =
+            manager.commandBuilder("kotlin").senderType(SpecificCommandSender::class)
+        Assertions.assertEquals(SpecificCommandSender::class.java, builder.senderType()!!.type)
+    }
 
     @Test
     fun testCommandDSL() {

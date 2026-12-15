@@ -74,10 +74,13 @@ public fun <C : Any> CommandManager<C>.command(vararg commands: MutableCommandBu
 /**
  * Specify a required sender type
  *
+ * @param C original sender type
+ * @param N narrower sender type
  * @param type required sender type
  * @return New builder instance using the required sender type
  */
-public fun <C : Any> Command.Builder<C>.senderType(type: KClass<out C>): Command.Builder<C> = senderType(type.java)
+public fun <C : Any, N : C> Command.Builder<C>.senderType(type: KClass<out N>): Command.Builder<N> =
+    senderType(type.java)
 
 /**
  * Create a new [MutableCommandBuilder].

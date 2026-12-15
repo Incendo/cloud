@@ -33,7 +33,6 @@ import org.incendo.cloud.description.Description
 import org.incendo.cloud.execution.CommandExecutionHandler
 import org.incendo.cloud.key.CloudKey
 import org.incendo.cloud.kotlin.extension.command
-import org.incendo.cloud.kotlin.extension.senderType
 import org.incendo.cloud.parser.ParserDescriptor
 import org.incendo.cloud.parser.flag.CommandFlag
 import org.incendo.cloud.permission.Permission
@@ -265,7 +264,7 @@ public class MutableCommandBuilder<C : Any>(commandBuilder: Command.Builder<C>, 
      * @return this mutable builder
      */
     public inline fun <reified T : C> senderType(): MutableCommandBuilder<C> = mutate {
-        it.senderType(T::class)
+        it.senderType<C>(T::class.java)
     }
 
     /**
@@ -275,7 +274,7 @@ public class MutableCommandBuilder<C : Any>(commandBuilder: Command.Builder<C>, 
      * @return this mutable builder
      */
     public fun senderType(type: KClass<out C>): MutableCommandBuilder<C> = mutate {
-        it.senderType(type)
+        it.senderType<C>(type.java)
     }
 
     /**
