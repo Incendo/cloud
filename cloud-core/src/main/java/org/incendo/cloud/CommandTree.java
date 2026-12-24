@@ -244,13 +244,35 @@ public final class CommandTree<C> {
             );
         }
         if (permissionResult.get().denied()) {
-            return CompletableFutures.failedFuture(
-                    new NoPermissionException(
-                            permissionResult.get(),
+            // A node's permission is the union of the permissions of all commands below it.
+            // When the input names a literal child, keep parsing so that the failure is reported
+            // against the node of the command that was actually attempted.
+            final boolean matchesLiteralChild = !commandInput.isEmpty()
+                    && this.matchesLiteral(root.children(), commandInput.peekString());
+            if (!matchesLiteralChild) {
+                if (commandInput.isEmpty() && root.command() != null) {
+                    final PermissionResult commandPermission = this.commandManager.testPermission(
                             commandContext.sender(),
-                            this.getComponentChain(root)
-                    )
-            );
+                            root.command().commandPermission()
+                    );
+                    if (commandPermission.denied()) {
+                        return CompletableFutures.failedFuture(
+                                new NoPermissionException(
+                                        commandPermission,
+                                        commandContext.sender(),
+                                        this.getComponentChain(root)
+                                )
+                        );
+                    }
+                }
+                return CompletableFutures.failedFuture(
+                        new NoPermissionException(
+                                permissionResult.get(),
+                                commandContext.sender(),
+                                this.getComponentChain(root)
+                        )
+                );
+            }
         }
 
         final CompletableFuture<@Nullable Command<C>> parsedChild = this.attemptParseUnambiguousChild(
