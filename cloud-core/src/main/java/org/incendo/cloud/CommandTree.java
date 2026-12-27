@@ -432,13 +432,17 @@ public final class CommandTree<C> {
                 final DefaultValue<C, ?> defaultValue = Objects.requireNonNull(childComponent.defaultValue(), "defaultValue");
 
                 if (defaultValue instanceof DefaultValue.ParsedDefaultValue) {
-                    return this.attemptParseUnambiguousChild(
-                            parsedArguments,
-                            commandContext,
-                            root,
-                            commandInput.appendString(((DefaultValue.ParsedDefaultValue<C, ?>) defaultValue).value()),
-                            executor
-                    );
+                    final String value = ((DefaultValue.ParsedDefaultValue<C, ?>) defaultValue).value();
+                    // An empty value leaves the input empty, so the argument is parsed below instead of trying again.
+                    if (!value.isEmpty()) {
+                        return this.attemptParseUnambiguousChild(
+                                parsedArguments,
+                                commandContext,
+                                root,
+                                commandInput.appendString(value),
+                                executor
+                        );
+                    }
                 } else {
                     argumentValue = defaultValue.evaluateDefault(commandContext);
                 }

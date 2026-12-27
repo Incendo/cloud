@@ -38,6 +38,7 @@ import org.junit.jupiter.api.Test;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.incendo.cloud.parser.standard.IntegerParser.integerParser;
+import static org.incendo.cloud.parser.standard.StringParser.stringParser;
 import static org.incendo.cloud.util.TestUtils.createManager;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -114,5 +115,35 @@ class DefaultValueTest {
 
         // Assert
         assertThat(result.commandContext().get(key)).isEqualTo(5);
+    }
+
+    @Test
+    void Parsed_EmptyString_Success() throws Exception {
+        // Arrange
+        final CloudKey<String> key = CloudKey.of("string", String.class);
+        this.commandManager.command(
+                this.commandManager.commandBuilder("test").optional(key, stringParser(), DefaultValue.parsed(""))
+        );
+
+        // Act
+        final CommandResult<TestCommandSender> result = this.commandManager.commandExecutor().executeCommand(new TestCommandSender(), "test").get();
+
+        // Assert
+        assertThat(result.commandContext().get(key)).isEqualTo("");
+    }
+
+    @Test
+    void Parsed_EmptyString_ParserFailure() {
+        // Arrange
+        final CloudKey<Integer> key = CloudKey.of("int", Integer.class);
+        this.commandManager.command(
+                this.commandManager.commandBuilder("test").optional(key, integerParser(), DefaultValue.parsed(""))
+        );
+
+        // Act & Assert
+        final CompletionException completionException = assertThrows(CompletionException.class, () -> {
+            this.commandManager.commandExecutor().executeCommand(new TestCommandSender(), "test").join();
+        });
+        assertThat(completionException).hasCauseThat().isInstanceOf(ArgumentParseException.class);
     }
 }
